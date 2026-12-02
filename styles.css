@@ -222,24 +222,97 @@ a {
   font-style: italic;
 }
 
-.career-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.career-heading {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.career-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.career-badges li {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
+.career-list li {
+  position: relative;
+  padding-inline-start: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.career-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.career-list li:last-child {
+  grid-column: 1 / -1;
+}
+
+/* ── Media Coverage ── */
+
+.media-section {
+  margin-bottom: 2.5rem;
+}
+
+.media-heading {
+  margin: 0 0 1rem;
   color: var(--accent);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+}
+
+.media-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.media-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.media-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.7rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.media-meta strong {
+  color: var(--accent);
+}
+
+.media-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 /* ── Topics ── */
@@ -372,6 +445,14 @@ a {
   outline-offset: 2px;
 }
 
+.media-link {
+  white-space: normal;
+}
+
+.media-link:focus-visible {
+  outline-color: var(--accent);
+}
+
 /* ── Footer ── */
 
 .site-footer {
@@ -395,6 +476,10 @@ a {
 /* ── Tablet / mobile ── */
 
 @media (max-width: 860px) {
+  .media-cards {
+    grid-template-columns: 1fr;
+  }
+
   .content-cards {
     grid-template-columns: 1fr;
   }
@@ -428,6 +513,14 @@ a {
   .intro-right {
     text-align: left;
   }
+
+  .career-list {
+    grid-template-columns: 1fr;
+  }
+
+  .career-list li:last-child {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 390px) {
@@ -441,9 +534,6 @@ a {
     white-space: normal;
   }
 
-  .career-badges li {
-    font-size: 0.78rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
