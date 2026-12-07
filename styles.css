@@ -419,9 +419,33 @@ a {
 .grammar-library-card {
   height: auto;
   align-self: start;
+  text-align: center;
+}
+
+.grammar-library-header {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 5 / 2;
+  min-height: 96px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.grammar-library-header img {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
 }
 
 .grammar-library-toc > summary {
+  width: fit-content;
+  margin-inline: auto;
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -432,6 +456,10 @@ a {
 }
 
 .grammar-library-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 2px;
   margin-top: 0.4rem;
   padding: 0;
   list-style: none;
