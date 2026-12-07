@@ -416,8 +416,9 @@ a {
   line-height: 1.45;
 }
 
-.grammar-library-topics {
-  padding-inline-start: 1.25em;
+.grammar-library-card {
+  height: auto;
+  align-self: start;
 }
 
 .grammar-library-toc > summary {
@@ -430,8 +431,10 @@ a {
   cursor: pointer;
 }
 
-.grammar-library-toc > p {
+.grammar-library-numbers {
   margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
 }
 
 .content-card-btn {
