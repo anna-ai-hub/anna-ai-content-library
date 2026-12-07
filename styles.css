@@ -416,6 +416,24 @@ a {
   line-height: 1.45;
 }
 
+.grammar-library-topics {
+  padding-inline-start: 1.25em;
+}
+
+.grammar-library-toc > summary {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.grammar-library-toc > p {
+  margin-top: 0.4rem;
+}
+
 .content-card-btn {
   display: inline-flex;
   align-items: center;
