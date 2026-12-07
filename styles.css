@@ -435,7 +435,12 @@ a {
   white-space: nowrap;
 }
 
-.content-card-btn:hover {
+.content-card-btn[aria-disabled="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.content-card-btn:hover:not([aria-disabled="true"]) {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
