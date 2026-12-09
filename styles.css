@@ -576,6 +576,12 @@ a {
   border: 0;
 }
 
+@media (min-width: 1024px) {
+  .foundations-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ── Tablet / mobile ── */
 
 @media (max-width: 860px) {
