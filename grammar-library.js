@@ -25,12 +25,69 @@ function grammarVideoUrl(value) {
   return /^[\w-]{11}$/.test(videoId ?? "") ? url.href : null;
 }
 
+const grammarLesson = document.getElementById("grammar-lesson");
+const grammarLessonTitle = document.getElementById("grammar-lesson-title");
+const grammarLessonExplanation = document.getElementById("grammar-lesson-explanation");
+const grammarLessonExamples = document.getElementById("grammar-lesson-examples");
+const grammarLessonPoints = document.getElementById("grammar-lesson-points");
+const grammarLessonSlides = document.getElementById("grammar-lesson-slides");
+const grammarSlideDialog = document.getElementById("grammar-slide-dialog");
+const grammarSlideViewport = grammarSlideDialog.querySelector(".grammar-slide-viewport");
+const grammarZoomedSlide = grammarSlideViewport.querySelector("img");
+
+function showGrammarLesson(entry, lesson) {
+  const title = `${entry.number}. ${entry.ko}`;
+  grammarLessonTitle.textContent = title;
+  grammarLessonExplanation.textContent = lesson.explanation;
+  grammarLessonPoints.textContent = lesson.points;
+  grammarLessonExamples.replaceChildren(...lesson.examples.map((example) => {
+    const item = document.createElement("li");
+    item.textContent = example;
+    return item;
+  }));
+
+  const firstSlide = Number(entry.number.slice(1)) * 2 - 1;
+  grammarLessonSlides.replaceChildren(...["문법 개념 및 구조", "문법 적용 및 예문"].map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+
+    const image = document.createElement("img");
+    image.alt = `${title} — ${label}`;
+    image.width = 1600;
+    image.height = 900;
+    image.src = `./images/grammar-slides/${String(firstSlide + index).padStart(3, "0")}.png`;
+
+    const caption = document.createElement("span");
+    caption.textContent = "원본 크기로 확대";
+    button.append(image, caption);
+    button.addEventListener("click", () => {
+      grammarZoomedSlide.src = image.src;
+      grammarZoomedSlide.alt = image.alt;
+      grammarSlideDialog.showModal();
+      grammarSlideViewport.scrollTo(0, 0);
+    });
+    return button;
+  }));
+
+  grammarLesson.hidden = false;
+  grammarLessonTitle.focus({ preventScroll: true });
+  grammarLessonTitle.scrollIntoView({ block: "start" });
+}
+
 function createGrammarItem(entry, showLibrary = false) {
   const item = document.createElement("li");
   item.className = "grammar-item";
   item.dataset.grammarId = entry.id;
-  const title = document.createElement("strong");
+  const lesson = typeof grammarLessons === "undefined" ? null : grammarLessons[entry.number];
+  const title = document.createElement(lesson ? "button" : "strong");
   title.textContent = `${entry.number}. ${entry.ko}`;
+  if (lesson) {
+    title.type = "button";
+    title.className = "grammar-lesson-trigger";
+    title.setAttribute("aria-controls", "grammar-lesson");
+    title.addEventListener("click", () => showGrammarLesson(entry, lesson));
+  }
   item.append(title);
 
   if (showLibrary) {
@@ -49,7 +106,7 @@ function createGrammarItem(entry, showLibrary = false) {
     link.textContent = "영상 보기 ↗";
     link.setAttribute("aria-label", `${entry.number}. ${entry.ko} 영상 보기 (새 탭)`);
     item.append(link);
-  } else {
+  } else if (!lesson) {
     const status = document.createElement("span");
     status.className = "grammar-item-meta";
     status.lang = "en";

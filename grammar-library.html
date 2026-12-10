@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./grammar-library.css" />
     <script src="./grammar-data.js" defer></script>
+    <script src="./grammar-lessons.js" defer></script>
     <script src="./grammar-library.js" defer></script>
   </head>
   <body>
@@ -27,6 +28,24 @@
           <noscript><p>문법 목차와 검색을 이용하려면 JavaScript를 켜 주세요.</p></noscript>
           <div class="grammar-groups" id="grammar-groups"></div>
           <ul class="grammar-items" id="grammar-results" aria-label="문법 검색 결과" hidden></ul>
+          <article class="grammar-lesson" id="grammar-lesson" aria-labelledby="grammar-lesson-title" hidden>
+            <h2 id="grammar-lesson-title" tabindex="-1"></h2>
+            <h3>문법 설명</h3>
+            <div id="grammar-lesson-explanation"></div>
+            <h3>원본 예문</h3>
+            <ul id="grammar-lesson-examples"></ul>
+            <h3>학습 포인트</h3>
+            <div id="grammar-lesson-points"></div>
+            <h3>문법 슬라이드</h3>
+            <div class="grammar-slides" id="grammar-lesson-slides"></div>
+            <a href="#question-heading">STEP 2. Question으로 이동</a>
+          </article>
+          <dialog class="grammar-slide-dialog" id="grammar-slide-dialog" aria-label="문법 슬라이드 확대">
+            <form method="dialog"><button autofocus>닫기</button></form>
+            <div class="grammar-slide-viewport" tabindex="0" role="region" aria-label="확대 슬라이드 스크롤 영역">
+              <img width="1600" height="900" alt="" />
+            </div>
+          </dialog>
         </section>
 
         <section class="grammar-panel" aria-labelledby="question-heading">
