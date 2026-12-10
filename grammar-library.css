@@ -1,7 +1,3 @@
-.grammar-page .site-header {
-  justify-content: flex-start;
-}
-
 .grammar-panel {
   margin-block-end: 1.25rem;
   padding: clamp(1rem, 3vw, 2rem);
@@ -17,27 +13,11 @@
   line-height: 1.35;
 }
 
-.grammar-panel h1 {
-  font-size: clamp(1.45rem, 4vw, 2rem);
-}
-
+.grammar-panel h1,
 .grammar-panel h2 {
   font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
-.grammar-hero {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  background: var(--accent-soft);
-}
-
-.grammar-hero img {
-  flex: 0 0 auto;
-  width: clamp(2.5rem, 7vw, 3.5rem);
-}
-
-.grammar-hero p,
 .grammar-panel > p {
   margin: 0.4rem 0;
 }
@@ -163,21 +143,28 @@
 }
 
 .grammar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  column-gap: 0.6rem;
+}
+
+.grammar-actions .content-card-btn {
+  margin-top: 0;
+  white-space: normal;
+}
+
+.grammar-copy-status {
+  grid-column: 1 / -1;
+}
+
+.grammar-copy-status:not(:empty) {
+  margin-block-start: 0.6rem;
 }
 
 .grammar-copy {
-  min-height: 46px;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font: inherit;
-  font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
 }
 

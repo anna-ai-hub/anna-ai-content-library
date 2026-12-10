@@ -11,24 +11,9 @@
   </head>
   <body>
     <div class="page grammar-page">
-      <header class="site-header">
-        <a class="brand-link" href="./index.html">
-          <img class="brand-logo" src="./images/anna-ai-logo.png" alt="" width="44" height="44" />
-          <span class="brand-title">← Contents Library로 돌아가기</span>
-        </a>
-      </header>
       <main>
-        <header class="grammar-panel grammar-hero">
-          <img src="./images/grammar-library-abc-icon.png" alt="" width="56" height="56" />
-          <div lang="en">
-            <h1>Anna AI Grammar Library</h1>
-            <p>English Grammar Made Simple</p>
-            <p>Teacher-Verified · Student-Led · AI-Assisted</p>
-          </div>
-        </header>
-
         <section class="grammar-panel" aria-labelledby="learn-heading">
-          <h2 id="learn-heading">STEP 1. Learn — 기초 문법 학습</h2>
+          <h1 id="learn-heading">STEP 1. Learn — 기초 문법 학습</h1>
           <div class="grammar-search" id="grammar-search" hidden>
             <label class="visually-hidden" for="grammar-query">문법 번호 또는 문법 이름</label>
             <span class="grammar-search-icon" aria-hidden="true"></span>
@@ -42,13 +27,11 @@
 
         <section class="grammar-panel" aria-labelledby="question-heading">
           <h2 id="question-heading">STEP 2. Question — AI에게 질문하기</h2>
-          <p>영상을 보고 궁금한 점을 자기 말로 질문해 보세요. 아래는 현재진행형을 공부한 학생들의 질문 예시입니다.</p>
+          <p>궁금한 점을 자기 말로 질문해 보세요. 아래는 현재진행형을 공부한 학생들의 질문 예시입니다.</p>
           <ol class="grammar-examples">
             <li>왜 I 뒤에는 am을 사용하나요?</li>
             <li>왜 run은 running이 되나요?</li>
             <li>현재시제와 현재진행형은 어떻게 다른가요?</li>
-            <li>왜 I am knowing이라고 하면 안 되나요?</li>
-            <li>현재진행형으로 미래의 일도 표현할 수 있나요?</li>
           </ol>
           <pre class="grammar-prompt" id="question-prompt">나는 초등학생이야.
 
@@ -58,7 +41,7 @@
 
 쉬운 설명과 영어 예문을 사용해서 한국어로 설명해 줘. 영어 예문의 한국어 뜻도 함께 알려줘.</pre>
           <div class="grammar-actions">
-            <button type="button" class="grammar-copy" data-prompt="question-prompt" hidden>프롬프트 복사</button>
+            <button type="button" class="content-card-btn grammar-copy" data-prompt="question-prompt" hidden>프롬프트 복사</button>
             <a class="content-card-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 바로가기 ↗</a>
             <span class="grammar-copy-status" role="status"></span>
           </div>
@@ -66,64 +49,24 @@
 
         <section class="grammar-panel" aria-labelledby="practice-heading">
           <h2 id="practice-heading">STEP 3. Practice — 문법 문제 풀기</h2>
-          <p>프롬프트를 복사하고 [문법 이름]을 바꿔 Gemini에 입력하세요. 정답을 보기 전에 세 문제를 직접 풀어 보세요.</p>
+          <p>프롬프트를 복사하고 문법 이름을 바꿔서 Gemini에 입력하세요. 정답을 보기 전에 문제를 직접 풀어보세요.</p>
           <pre class="grammar-prompt" id="practice-prompt">나는 초등학생이야.
 
 내가 공부한 문법은 [문법 이름]이야.
 
-이 문법을 제대로 이해했는지 확인할 수 있는 영어 문법 문제를 3개 만들어 줘.
+이 문법을 제대로 이해했는지 확인할 수 있는 영어 문법 문제를 3개만 만들어 줘.
 
-내 영어 수준에 맞게 만들어 주고, 정답과 해설은 내가 문제를 모두 푼 후에 알려줘.</pre>
+내 영어 수준에 맞게 만들어 주고, 정답과 해설은 내가 문제를 모두 풀어서 답을 입력한 후에 알려줘.</pre>
           <div class="grammar-actions">
-            <button type="button" class="grammar-copy" data-prompt="practice-prompt" hidden>프롬프트 복사</button>
+            <button type="button" class="content-card-btn grammar-copy" data-prompt="practice-prompt" hidden>프롬프트 복사</button>
+            <a class="content-card-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 바로가기 ↗</a>
             <span class="grammar-copy-status" role="status"></span>
           </div>
         </section>
-
-        <section class="grammar-panel" aria-labelledby="feedback-heading">
-          <h2 id="feedback-heading">STEP 4. Feedback — 답 확인 및 설명 듣기</h2>
-          <p>[나의 답]을 바꿔 문제를 만든 Gemini 대화에 이어서 입력하세요. 예를 들어 “1번: I am reading.”처럼 쓸 수 있어요.</p>
-          <pre class="grammar-prompt" id="feedback-prompt">내가 푼 문제의 답은 다음과 같아.
-
-1번: [나의 답]
-
-2번: [나의 답]
-
-3번: [나의 답]
-
-각 문제의 답을 확인해 줘.
-
-맞은 문제와 틀린 문제를 구분하고, 왜 맞았는지 또는 왜 틀렸는지 한국어로 자세하고 쉽게 설명해 줘.
-
-틀린 문제는 올바른 문장과 그 이유를 함께 알려줘.</pre>
-          <div class="grammar-actions">
-            <button type="button" class="grammar-copy" data-prompt="feedback-prompt" hidden>프롬프트 복사</button>
-            <span class="grammar-copy-status" role="status"></span>
-          </div>
-        </section>
-
-        <section class="grammar-panel" aria-labelledby="retry-heading">
-          <h2 id="retry-heading">STEP 5. Retry — 다시 도전하기</h2>
-          <p>같은 Gemini 대화에서 틀린 부분을 연습할 새 문제를 요청하세요. 필요하면 <a href="#learn-heading">기초 문법 영상</a>으로 돌아가세요.</p>
-          <pre class="grammar-prompt" id="retry-prompt">내가 틀린 문제와 관련된 문법을 다시 연습하고 싶어.
-
-내가 이해하지 못한 부분을 확인할 수 있는 새로운 영어 문법 문제를 3개 만들어 줘.
-
-정답과 해설은 내가 문제를 모두 푼 후에 알려줘.</pre>
-          <div class="grammar-actions">
-            <button type="button" class="grammar-copy" data-prompt="retry-prompt" hidden>프롬프트 복사</button>
-            <span class="grammar-copy-status" role="status"></span>
-          </div>
-        </section>
-
-        <aside class="grammar-panel grammar-guide" aria-labelledby="ai-heading">
-          <h2 id="ai-heading">AI 이용 안내</h2>
-          <a class="content-card-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini 바로가기 ↗</a>
-          <p>Gemini 이용이 허용된 환경에서 선생님의 안내에 따라 사용하세요. 이름, 학교, 연락처 등 개인정보는 입력하지 마세요.</p>
-          <p>AI의 설명이나 채점이 이해되지 않거나 정확한지 의심된다면 선생님에게 질문하세요.</p>
-        </aside>
       </main>
-      <footer class="site-footer" lang="en">Anna AI Learning Lab</footer>
+      <footer class="site-footer">
+        <a class="media-link" href="./index.html">← Contents Library로 돌아가기</a>
+      </footer>
     </div>
   </body>
 </html>
