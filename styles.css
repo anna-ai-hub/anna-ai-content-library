@@ -468,6 +468,22 @@ a {
   text-align: center;
 }
 
+.grammar-library-entry {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.grammar-library-entry:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.grammar-library-entry:hover .content-card-btn {
+  background: var(--accent-hover);
+}
+
 .grammar-library-header {
   display: flex;
   flex: 0 0 auto;

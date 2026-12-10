@@ -1,0 +1,193 @@
+.grammar-page .site-header {
+  justify-content: flex-start;
+}
+
+.grammar-panel {
+  margin-block-end: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.grammar-panel h1,
+.grammar-panel h2 {
+  margin: 0 0 0.65rem;
+  color: var(--accent);
+  line-height: 1.35;
+}
+
+.grammar-panel h1 {
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.grammar-panel h2 {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.grammar-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--accent-soft);
+}
+
+.grammar-hero img {
+  flex: 0 0 auto;
+  width: clamp(2.5rem, 7vw, 3.5rem);
+}
+
+.grammar-hero p,
+.grammar-panel > p {
+  margin: 0.4rem 0;
+}
+
+.grammar-search {
+  position: relative;
+  margin-block: 1rem;
+}
+
+.grammar-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem 0.65rem 2.65rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.grammar-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-60%);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.grammar-search-icon::after {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 7px;
+  height: 2px;
+  transform: rotate(45deg);
+  transform-origin: left;
+  background: var(--accent);
+  content: "";
+}
+
+.grammar-groups:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.grammar-group {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.grammar-group > summary {
+  padding: 0.85rem;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grammar-group-meta {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.grammar-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grammar-item {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.grammar-item:last-child {
+  border-bottom: 0;
+}
+
+.grammar-item strong,
+.grammar-item-meta {
+  display: block;
+}
+
+.grammar-item-meta,
+.grammar-status,
+.grammar-copy-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.grammar-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.grammar-examples {
+  padding-inline-start: 1.6rem;
+}
+
+.grammar-prompt {
+  margin-block: 0.8rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.grammar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.grammar-copy {
+  min-height: 46px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grammar-page :is(input, summary, button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .grammar-groups:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+}
