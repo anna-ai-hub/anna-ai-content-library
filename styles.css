@@ -562,6 +562,10 @@ a {
   object-fit: contain;
 }
 
+.learning-guide-return-top {
+  margin-block-end: 0.75rem;
+}
+
 .learning-guide-return:hover {
   background: var(--surface);
 }

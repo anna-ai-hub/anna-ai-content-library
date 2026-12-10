@@ -123,15 +123,32 @@ if (typeof grammarData !== "undefined") {
 }
 
 for (const button of document.querySelectorAll("[data-prompt]")) {
+  const prompt = document.getElementById(button.dataset.prompt);
+  const status = button.parentElement.querySelector(".grammar-copy-status");
+  const announcement = button.parentElement.querySelector(".grammar-copy-announcement");
+  let copyAttempt = 0;
+  let resetTimer;
+
   button.hidden = false;
   button.addEventListener("click", async () => {
-    const prompt = document.getElementById(button.dataset.prompt);
-    const status = button.parentElement.querySelector(".grammar-copy-status");
+    const attempt = ++copyAttempt;
+    clearTimeout(resetTimer);
+    button.classList.remove("is-copied");
+    status.textContent = "";
+    announcement.textContent = "";
+
     try {
       await navigator.clipboard.writeText(prompt.textContent);
-      status.textContent = "프롬프트를 복사했어요.";
     } catch {
-      status.textContent = "자동으로 복사하지 못했어요. 위 문장을 선택해 직접 복사하세요.";
+      if (attempt === copyAttempt) {
+        status.textContent = "자동으로 복사하지 못했어요. 위 문장을 선택해 직접 복사하세요.";
+      }
+      return;
     }
+    if (attempt !== copyAttempt) return;
+
+    announcement.textContent = "프롬프트를 복사했어요.";
+    button.classList.add("is-copied");
+    resetTimer = setTimeout(() => button.classList.remove("is-copied"), 800);
   });
 }

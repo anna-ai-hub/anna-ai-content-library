@@ -157,6 +157,7 @@
 
 .grammar-copy-status {
   grid-column: 1 / -1;
+  contain: inline-size;
 }
 
 .grammar-copy-status:not(:empty) {
@@ -166,6 +167,10 @@
 .grammar-copy {
   font-family: inherit;
   cursor: pointer;
+}
+
+.grammar-actions .grammar-copy.is-copied {
+  background: var(--teal);
 }
 
 .grammar-page :is(input, summary, button, a):focus-visible {
