@@ -95,3 +95,13 @@
 - 승인된 여섯 파일을 커밋 `1d812f0b7322f9aa421bf6e13346e7888082e985`으로 GitHub `main`에 푸시했다. [GitHub Pages 실행 48603064998](https://github.com/anna-ai-hub/anna-ai-content-library/actions/runs/48603064998)이 성공했으며, 운영 HTML·CSS·JavaScript 파일 7개가 해당 커밋과 일치했다.
 - [운영 사이트](https://anna-ai-hub.github.io/anna-ai-content-library/)에서 Edge 1280px 마우스와 390px 터치 에뮬레이션으로 두 학습 페이지의 상·하단 복귀, 학습 팁 14개와 영상 링크, 문법 90개 목차와 번호·한영 검색 및 초기화, Gemini 새 탭 링크를 확인했다.
 - 두 프롬프트 전문의 실제 클립보드 복사, 해당 버튼 배경색의 변경·복원, 복사 전후 문구·크기·위치 유지, 화면 성공 안내 제거 및 스크린리더용 상태 영역 갱신, 권한 거부 시 수동 복사 안내를 확인했다. 실제 스크린리더 음성 출력과 외부 영상 재생·Gemini 대화는 별도로 테스트하지 않았다.
+
+## 2026-12-12 · Learning Tips 카드 및 Slide 3 가독성
+
+- 작업 시작 시 로컬 `main`, `origin/main`, GitHub의 실제 원격 `main`이 모두 `9db4159ccceabe09ae0e73f5579a6ecadabbd7cd`였으며 미커밋 변경은 없었다.
+- 기존 PNG의 원본은 저장소의 `images/grammar-slides/slide-3/G001.png`–`G090.png`다. `C:/Users/samsung/Desktop`에 있는 `Anna_AI_Grammar_Slide3_Integrated_G001-G090_Review.pptx`, `Anna_AI_Grammar_Slide3_STEP2_Integrated_G001-G090_Review.json`, `Anna_AI_Grammar_Slide3_STEP2_Integrated_G001-G090_Review.docx`와 함께 `C:/Users/samsung/Desktop/Anna_AI_Slide3_Backup_2026-12-12_9db4159`에 복사했다. 원본과 백업의 SHA-256을 대조하고 `backup-manifest.txt`에 기록했다. 이전 내보내기는 대화형 명령으로 실행했으며 저장소에 생성 스크립트는 없었다.
+- `index.html`과 `styles.css`에서 Learning Tips 카드 두 개의 배경을 언론 보도 버튼과 같은 `#3d5c4a`로 맞추고 흰색 글자와 `↗`를 적용했다. 기존 이동 주소, 같은 탭 이동, 카드 전체 클릭 영역과 PC·모바일 배치를 유지했다.
+- PPTX와 최종 JSON의 ID·제목 및 질문·답변 270쌍을 정확히 대조했다. JSON 원문을 Malgun Gothic으로 조판하고 질문 44px, 답변 40px를 적용했다. 문장 길이에 따라 각 질문·답변 행의 높이를 배분하고 하단 푸터 문구를 제거했다. 원본 파일을 읽기 전용으로 사용해 별도 작업 폴더에서 Chromium으로 1600×900 PNG를 생성하고, 검증 후 기존 Slide 3 경로 90개에 덮어썼다. 생성기 `render-slide3.cjs`, 검증 기록 `slide-layout-audit.json`, 전후 비교 및 화면 캡처는 저장소 밖 `C:/Users/samsung/AppData/Local/Temp/Anna_AI_Slide3_2026-12-12_9db4159`에 있다.
+- G001·G033·G053·G090, 전체 질문·답변 합계가 가장 긴 G041, 단일 문장이 가장 긴 G084를 먼저 1280px PC 및 390px 모바일 에뮬레이션에서 확인했다. 전체 생성본에서 G001–G090의 질문·답변 순서와 문구 270쌍, 텍스트 경계, PNG 규격을 검사했다. 브라우저에서 전체 90개 주제의 슬라이드 270장 로딩과 STEP 2 예시 연결을 확인했다.
+- 두 화면 너비에서 카드 색상·화살표·링크, 슬라이드 확대·스크롤, 한영 검색, 레슨 복귀와 기본 질문 복원, STEP 2·3 프롬프트의 실제 클립보드 복사를 확인했다. Git 변경 경로를 대조해 Slide 1·2, 기존 학습 데이터와 동작 코드가 보존됐음을 확인했다. `git diff --check`를 통과했다.
+- 확인된 기능 문제는 없다. 모바일은 실기기 대신 에뮬레이션으로 검증했으며, 좁은 화면에서 긴 문장은 기존 원본 크기 확대 기능으로 읽을 수 있다. 커밋·푸시·배포는 원장 최종 승인 대기 상태다.

@@ -475,10 +475,10 @@ a {
   min-height: 88px;
   padding: 1rem;
   padding-inline: 2.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent);
   border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -492,7 +492,8 @@ a {
 }
 
 .learning-guide-card:hover {
-  border-color: var(--accent);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .learning-guide-card:focus-visible {
