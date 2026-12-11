@@ -135,6 +135,7 @@ function initializeGrammarSearch(entries) {
     const group = document.createElement("details");
     group.className = "grammar-group";
     const heading = document.createElement("summary");
+    heading.id = `grammar-library-${groupNumber}`;
     heading.textContent = `Anna AI Grammar Library ${groupNumber}`;
     const description = document.createElement("span");
     description.className = "grammar-group-meta";
@@ -168,6 +169,12 @@ function initializeGrammarSearch(entries) {
   }
 
   grammarQuery.addEventListener("input", updateResults);
+  document.getElementById("grammar-lesson-return").addEventListener("click", () => {
+    grammarQuery.value = "";
+    updateResults();
+    document.getElementById("grammar-library-1").parentElement.open = true;
+    grammarLesson.hidden = true;
+  });
   window.addEventListener("pageshow", updateResults);
   document.getElementById("grammar-search").hidden = false;
   updateResults();
