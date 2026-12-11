@@ -469,10 +469,12 @@ a {
 }
 
 .learning-guide-card {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 88px;
   padding: 1rem;
+  padding-inline: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--accent-soft);
@@ -480,6 +482,13 @@ a {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+}
+
+.learning-guide-arrow {
+  position: absolute;
+  inset-inline-end: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .learning-guide-card:hover {

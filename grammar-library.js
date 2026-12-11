@@ -34,6 +34,20 @@ const grammarLessonSlides = document.getElementById("grammar-lesson-slides");
 const grammarSlideDialog = document.getElementById("grammar-slide-dialog");
 const grammarSlideViewport = grammarSlideDialog.querySelector(".grammar-slide-viewport");
 const grammarZoomedSlide = grammarSlideViewport.querySelector("img");
+const grammarQuestionIntro = document.getElementById("grammar-question-intro");
+const grammarQuestionExamples = document.querySelectorAll("#grammar-question-examples li");
+const defaultGrammarQuestionIntro = grammarQuestionIntro.textContent;
+const defaultGrammarQuestions = Array.from(grammarQuestionExamples, (item) => item.textContent);
+
+function updateGrammarQuestions(entry) {
+  const questions = entry && grammarStep2Questions[entry.number];
+  grammarQuestionIntro.textContent = questions
+    ? `궁금한 점을 자기 말로 질문해 보세요. 아래는 ‘${entry.ko}’ 질문 예시입니다.`
+    : defaultGrammarQuestionIntro;
+  grammarQuestionExamples.forEach((item, index) => {
+    item.textContent = (questions ?? defaultGrammarQuestions)[index];
+  });
+}
 
 function showGrammarLesson(entry, lesson) {
   const title = `${entry.number}. ${entry.ko}`;
@@ -47,7 +61,13 @@ function showGrammarLesson(entry, lesson) {
   }));
 
   const firstSlide = Number(entry.number.slice(1)) * 2 - 1;
-  grammarLessonSlides.replaceChildren(...["문법 개념 및 구조", "문법 적용 및 예문"].map((label, index) => {
+  const slidePath = (number) => `./images/grammar-slides/${String(number).padStart(3, "0")}.png`;
+  const slides = [
+    { label: "문법 개념 및 구조", src: slidePath(firstSlide) },
+    { label: "문법 적용 및 예문", src: slidePath(firstSlide + 1) },
+    { label: "질문과 답변", src: `./images/grammar-slides/slide-3/${entry.number}.png` },
+  ];
+  grammarLessonSlides.replaceChildren(...slides.map(({ label, src }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
@@ -56,7 +76,7 @@ function showGrammarLesson(entry, lesson) {
     image.alt = `${title} — ${label}`;
     image.width = 1600;
     image.height = 900;
-    image.src = `./images/grammar-slides/${String(firstSlide + index).padStart(3, "0")}.png`;
+    image.src = src;
 
     const caption = document.createElement("span");
     caption.textContent = "원본 크기로 확대";
@@ -70,6 +90,7 @@ function showGrammarLesson(entry, lesson) {
     return button;
   }));
 
+  updateGrammarQuestions(entry);
   grammarLesson.hidden = false;
   grammarLessonTitle.focus({ preventScroll: true });
   grammarLessonTitle.scrollIntoView({ block: "start" });
@@ -174,6 +195,7 @@ function initializeGrammarSearch(entries) {
     updateResults();
     document.getElementById("grammar-library-1").parentElement.open = true;
     grammarLesson.hidden = true;
+    updateGrammarQuestions();
   });
   window.addEventListener("pageshow", updateResults);
   document.getElementById("grammar-search").hidden = false;
