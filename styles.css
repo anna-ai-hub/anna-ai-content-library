@@ -472,8 +472,8 @@ a {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 88px;
-  padding: 1rem;
+  min-height: 56px;
+  padding-block: 0.5rem;
   padding-inline: 2.75rem;
   border: 1px solid var(--accent);
   border-radius: 12px;
@@ -612,6 +612,10 @@ a {
   .foundations-grid,
   .media-cards {
     grid-template-columns: 1fr;
+  }
+
+  .learning-guide-card {
+    min-height: 44px;
   }
 
   .content-cards {
