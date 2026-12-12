@@ -267,6 +267,13 @@ a {
   margin-bottom: 2.5rem;
 }
 
+.foundations-section:has(> .learning-guide-grid) {
+  padding: 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
 .foundations-intro {
   margin: 0 0 1rem;
   color: var(--muted);
