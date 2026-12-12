@@ -4,6 +4,10 @@ function normalizeGrammarSearch(value) {
   return value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 }
 
+function formatGrammarNumber(number) {
+  return `G${Number(number.slice(1))}`;
+}
+
 function grammarVideoUrl(value) {
   if (!value) return null;
   let url;
@@ -50,7 +54,7 @@ function updateGrammarQuestions(entry) {
 }
 
 function showGrammarLesson(entry, lesson) {
-  const title = `${entry.number}. ${entry.ko}`;
+  const title = `${formatGrammarNumber(entry.number)}. ${entry.ko}`;
   grammarLessonTitle.textContent = title;
   grammarLessonExplanation.textContent = lesson.explanation;
   grammarLessonPoints.textContent = lesson.points;
@@ -102,7 +106,7 @@ function createGrammarItem(entry, showLibrary = false) {
   item.dataset.grammarId = entry.id;
   const lesson = typeof grammarLessons === "undefined" ? null : grammarLessons[entry.number];
   const title = document.createElement(lesson ? "button" : "strong");
-  title.textContent = `${entry.number}. ${entry.ko}`;
+  title.textContent = `${formatGrammarNumber(entry.number)}. ${entry.ko}`;
   if (lesson) {
     title.type = "button";
     title.className = "grammar-lesson-trigger";
@@ -125,7 +129,7 @@ function createGrammarItem(entry, showLibrary = false) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "영상 보기 ↗";
-    link.setAttribute("aria-label", `${entry.number}. ${entry.ko} 영상 보기 (새 탭)`);
+    link.setAttribute("aria-label", `${title.textContent} 영상 보기 (새 탭)`);
     item.append(link);
   } else if (!lesson) {
     const status = document.createElement("span");
@@ -161,7 +165,7 @@ function initializeGrammarSearch(entries) {
     const description = document.createElement("span");
     description.className = "grammar-group-meta";
     description.lang = "en";
-    description.textContent = `${numbers[0]}–${numbers.at(-1)} · ${numbers.length} Grammar Points`;
+    description.textContent = `${formatGrammarNumber(numbers[0])}–${formatGrammarNumber(numbers.at(-1))} · ${numbers.length} Grammar Points`;
     heading.append(description);
     const list = document.createElement("ul");
     list.className = "grammar-items";
@@ -181,7 +185,10 @@ function initializeGrammarSearch(entries) {
       grammarStatus.textContent = "";
       return;
     }
-    const matches = searchable.filter(({ fields }) => fields.some((field) => field.includes(query)));
+    const numberMatch = query.match(/^g?([0-9]+)$/);
+    const matches = numberMatch
+      ? searchable.filter(({ entry }) => Number(entry.number.slice(1)) === Number(numberMatch[1]))
+      : searchable.filter(({ fields }) => fields.some((field) => field.includes(query)));
     grammarStatus.textContent = matches.length
       ? `검색 결과 ${matches.length}개`
       : "검색 결과가 없습니다. 다른 문법 용어를 입력해 주세요.";
@@ -190,6 +197,11 @@ function initializeGrammarSearch(entries) {
   }
 
   grammarQuery.addEventListener("input", updateResults);
+  grammarQuery.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      updateResults();
+    }
+  });
   document.getElementById("grammar-lesson-return").addEventListener("click", () => {
     grammarQuery.value = "";
     updateResults();
